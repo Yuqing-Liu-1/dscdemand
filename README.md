@@ -23,29 +23,22 @@ git clone https://github.com/Yuqing-Liu-1/dscdemand.git
 cd dscdemand
 ```
 
-**2. Install** the environment, the package, and the Jupyter kernel.
-
-macOS/Linux:
+**2. Install** the environment into the local folder `./.envs` (this also
+installs the package) and activate it:
 
 ```
 make init
+conda activate ./.envs
 ```
 
-The `make` commands below work without activating the environment. To use
-the environment in your own shell, run `conda activate dscdemand`; if conda
-asks you to run `conda init` first, run `conda init` once and open a new
-terminal.
+`make init` runs `conda env create --prefix ./.envs -f environment.yml`. If
+`make` is not installed yet (common on Windows), run that `conda` command
+directly; the environment includes `make`, so all later `make` commands work
+once it is active. If `conda activate` asks you to run `conda init`, run it
+once and open a new terminal.
 
-Windows (`make` is installed with the environment, so the first time run):
-
-```
-conda env create -f environment.yml --solver libmamba
-conda activate dscdemand
-pip install -e .
-python -m ipykernel install --user --name dscdemand --display-name "Python (dscdemand)" --env OPENBLAS_NUM_THREADS 1
-```
-
-**3. Check** that everything works:
+**3. Check** that everything works (all commands below assume the environment
+is active):
 
 ```
 make check
@@ -54,19 +47,10 @@ make check
 Expected: `All checks passed!` from ruff, then the tests end with
 `43 passed`.
 
-**4. Run the demo.** Open [`demo.ipynb`](demo.ipynb) and select the kernel
-**Python (dscdemand)**:
-
-- VS Code: click *Select Kernel* (top right), then *Jupyter Kernel...* and
-  **Python (dscdemand)**. Alternatively, choose *Python Environments...* and
-  the `dscdemand` conda environment. Do not pick another environment, such as
-  a `venv` that VS Code created.
-- JupyterLab: run `make serve`, then *Kernel > Change Kernel* and
-  **Python (dscdemand)**.
-
-Run all cells (about a minute). Your results should match the outputs saved
-in the notebook. If the first cell fails with
-`ModuleNotFoundError: dscdemand`, the wrong kernel is selected.
+**4. Run the demo.** Run `make serve` to open [`demo.ipynb`](demo.ipynb) in
+JupyterLab, or open it in VS Code and select the `.envs` environment as the
+kernel. Run all cells (about a minute); your results should match the
+outputs saved in the notebook.
 
 **5. Read the API documentation:** `make docs`, then open `docs/index.html`.
 
@@ -149,10 +133,11 @@ dataset = PanelDataset(
 | Command | What it does |
 |---|---|
 | `make help` | List the commands |
-| `make init` | Same as `make envs` |
-| `make envs` | Create or update the environment, install the package, and register the **Python (dscdemand)** kernel |
-| `make check` | Lint with ruff, then run the tests |
+| `make init` | Create or update the environment in `./.envs` (installs the package too) |
+| `make lint` | Check the code with ruff |
+| `make format` | Format the code with ruff |
 | `make test` | Run the tests |
+| `make check` | `make lint`, then `make test` |
 | `make docs` | Build the API documentation into `docs/` (open `docs/index.html`) |
 | `make serve` | Open the demo notebook in JupyterLab |
 | `make figures` | Rebuild the figures in `paper/figures/` used by `paper/paper.md` |

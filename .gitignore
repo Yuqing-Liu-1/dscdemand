@@ -15,6 +15,7 @@ docs/
 
 # Local environments and editor settings
 envs/
+.envs/
 .venv/
 venv/
 .env

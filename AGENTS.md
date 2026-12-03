@@ -6,13 +6,11 @@ Can I delete this?
 - Keep if you use coding agents.
 - If removed, preserve equivalent workflow guidance in another clearly discoverable file.
 
-Canonical philosophy, policy, and governance live in `guides/ai-policy.md`.
-
 ## Defaults
 
-1. Follow `guides/ai-policy.md`.
-2. Prefer existing project tooling and conventions.
-3. Keep changes minimal, testable, and maintainable.
+1. Prefer existing project tooling and conventions.
+2. Keep changes minimal, testable, and maintainable; keep workflows simple.
+3. Do not duplicate instructions or code; point to the single source instead.
 4. Improve contributor understanding while preserving productivity.
 
 ## Workflow
@@ -41,6 +39,5 @@ For non-trivial work:
 
 ## Ownership
 
-- Update `guides/ai-policy.md` for philosophy or policy changes.
 - Update `AGENTS.md` for operational workflow changes.
 - Update `CLAUDE.md` only for Claude-specific adapter behavior.

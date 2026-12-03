@@ -1,22 +1,23 @@
-# Conda environment for dscdemand (see README).
+# Conda environment for dscdemand. Create it with `make init` (see README).
 name: dscdemand
 channels:
   - conda-forge
 dependencies:
   - python=3.12
-  - pip  # installs the package with `pip install -e .`
-  - make  # runs the Makefile commands (also on Windows)
+  - make  # runs the Makefile commands, also on Windows
   - numpy
-  - libblas=*=*openblas  # OpenBLAS, not MKL: MKL crashes Jupyter kernels on Windows when the env is not activated
+  - libblas=*=*openblas  # use OpenBLAS instead of MKL (MKL crashed the notebook on Windows)
   - pandas
   - scipy  # optimizer for estimation
   - pytest  # tests
   - ruff  # linting and formatting
-  - pdoc  # builds the API documentation into docs/
+  - pdoc  # API documentation
   - jupyterlab  # runs demo.ipynb
-  - matplotlib  # figures in demo.ipynb
-  - ipykernel  # registers the "Python (dscdemand)" kernel for the notebook
+  - matplotlib  # figures
+  - pip
+  - pip:
+      - -e .  # installs dscdemand so `import dscdemand` works from any folder
 variables:
-  # The model's matrices are small, so extra BLAS threads only cost memory;
-  # with many cores OpenBLAS can fail at import on low-memory machines.
+  # One BLAS thread: the model's matrices are small, and one thread per core
+  # made numpy fail at import on a low-memory machine.
   OPENBLAS_NUM_THREADS: "1"

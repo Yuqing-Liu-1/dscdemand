@@ -37,18 +37,16 @@ demand evolves week by week after a shock to upstream purchases.
 Dynamic models of storable goods are standard in marketing and industrial
 organization [@erdemimaikeane2003; @hendelnevo2006], and dynamic models of
 complementary goods study tied goods and add-ons [@hartmannnair2010;
-@liuetal2018]. Yet researchers usually re-implement the Bellman solver, the
-likelihood, the treatment of unobserved types, and the counterfactual
-simulation for each study. Replication files, where available, are scripts for
-one paper rather than reusable tools, and the Archive of Empirical Dynamic
-Programming [@aedp] catalogs such studies but provides little runnable code
-for them. `dscdemand` gives these models a tested, documented implementation
-that runs on any household-week panel, and adds a model that combines
-storability with usage complementarity, a case the existing literature covers
-little. Its intended users are researchers in marketing, industrial
-organization, and applied economics who work with consumer panel data, which
-are often restricted; the package therefore ships a simulator that produces
-shareable panels with the same schema and known parameters.
+@liuetal2018]. Yet each study usually re-implements the solver and the
+estimator from scratch. Replication files are scripts for one paper, and the
+Archive of Empirical Dynamic Programming [@aedp] catalogs such studies but
+provides little runnable code. `dscdemand` gives these models a tested
+implementation that runs on any household-week panel. It also adds a model
+that combines storability with usage complementarity, a case the literature
+covers little. Its intended users are researchers who work with consumer panel
+data. Because such data are often restricted, the package includes a
+simulator that produces shareable panels with the same schema and known
+parameters.
 
 # State of the field
 
@@ -59,10 +57,9 @@ Dynamic discrete choice software is organized around estimators or specific
 applications: EconIRL [@econirl] implements nested fixed point, conditional
 choice probability, and inverse reinforcement learning estimators for tabular
 dynamic problems, and respy [@respy] targets finite-horizon models of labor
-supply and schooling. `dscdemand` is complementary to these: it is organized
-around consumer demand, with the inventory and cross-category exposure states,
-purchase volumes, prices, and counterfactuals that marketing and policy
-questions require already built in.
+supply and schooling. `dscdemand` is complementary to these. It is organized
+around consumer demand, so the inventory and exposure states and the
+counterfactuals that demand questions need are built in.
 
 : Related open-source software. \label{tab:field}
 
@@ -133,11 +130,10 @@ builds on NumPy [@harris2020numpy], pandas [@mckinney2010pandas], and SciPy
 
 The storable-complementary model was developed for research on whether the
 COVID-19 surge in hand sanitizer purchases created delayed demand for hand
-lotion, using restricted consumer panel data. `dscdemand` turns that analysis
-into a reusable workflow that can be run and checked on shareable data. The
-illustration below uses the included synthetic panel (300 households over 60
-weeks, with a three-week surge in upstream purchases), generated with known
-parameters; all figures are reproduced by `make figures`.
+lotion, using restricted consumer panel data. The illustration below uses the
+included synthetic panel (300 households over 60 weeks, with a three-week
+surge in upstream purchases), generated with known parameters. `make figures`
+reproduces all figures.
 
 **Spillover and stockpiling.** The estimates recover the signs and
 magnitudes of the true model: exposure raises the value of buying
@@ -170,51 +166,14 @@ negative as households that bought early hold more inventory
 (\autoref{fig:results}c). Summing the weekly responses, 17% of the extra
 purchases from a typical shock are offset later, and the effect per unit of
 shock is smaller for an event-sized shock, because the spillover flattens
-above the kink. Because the data interface is general, the same workflow
-applies to other pairs of related categories.
+above the kink. The same workflow applies to other pairs of related
+categories.
 
 ![Results on the synthetic example panel. (a) Observed and predicted weekly
 purchase rates; the shaded weeks are the upstream surge. (b) Estimated
 probability of buying by exposure $K$ and inventory $\xi$. (c) Change in the
 probability of buying after one extra upstream purchase of typical (2 units)
 and event-sized (4 units) magnitude. \label{fig:results}](figures/results.png)
-
-# Project evolution and lessons learned
-
-Full reflections from each course module are kept in
-[`reflections.md`](reflections.md).
-
-## Modeling Intro
-
-Classifying the project by its Analytical, Physical, and Data-Driven parts
-shaped the package layout: state construction is analytical, the
-counterfactual is a forward simulation, and estimation is data driven. The
-module also set the working habits used throughout: small reviewed commits
-and Ruff checks before every change.
-
-## Analytical Modeling
-
-Recovering parameters from synthetic data with a known truth showed that two
-parameters can trade off along a valley of equally good fits. The same issue
-appears here between the intercept and the inventory effect, and the same
-remedy is used: every estimator is first tested on data simulated from known
-parameters (`test_parameter_recovery`).
-
-## Physical Modeling
-
-Viewing a system as states plus update rules maps directly onto this model:
-exposure and inventory are stocks with linear update rules. The counterfactual
-pushes the distribution of households over states forward like a compartment
-model, while `simulate` draws individual households like an agent-based model.
-Discretizing the stocks carries the usual grid-resolution trade-off.
-
-## Data-Driven Modeling
-
-The data-driven layer became a dynamic logit estimated by maximum likelihood
-rather than a predictive model chosen by AutoML, because the counterfactuals
-need interpretable spillover and inventory effects. Trust rests on parameter
-recovery, a weekly comparison of predicted and observed purchase rates, and
-fully reproducible synthetic data, since the research data are restricted.
 
 # AI usage disclosure
 

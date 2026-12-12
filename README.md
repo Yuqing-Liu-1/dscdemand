@@ -9,6 +9,17 @@ lotion after heavy hand-sanitizer use. Models are fit by nested fixed point
 maximum likelihood, allow unobserved household types (EM), and produce the
 week-by-week purchase response to a shock.
 
+## How This Supports My Research
+
+My dissertation research asks whether the COVID-19 surge in hand sanitizer
+purchases created delayed demand for hand lotion, using Nielsen Consumer Panel
+data. This package is the estimation engine for that work: I load the real
+panel with `PanelDataset` and run the same `fit` and `shock_response` steps
+shown here. The Nielsen data are restricted, so this repository uses a
+synthetic panel with the same format. Beyond this project, the same code
+applies to other pairs of related products, and the planned storable-only and
+complementary-only models will reuse its engine.
+
 ## Getting Started
 
 The full workflow from a fresh clone takes about 10 minutes. You need
@@ -54,20 +65,17 @@ outputs saved in the notebook.
 
 **5. Read the API documentation:** `make docs`, then open `docs/index.html`.
 
-**6. Read the paper:** [`paper/paper.md`](paper/paper.md) is the JOSS-style
-manuscript; [`paper/reflections.md`](paper/reflections.md) holds the
-reflections from each course module. A JOSS-formatted PDF is built by GitHub
-Actions on every push that changes `paper/`: open the latest **Draft PDF** run
-in the repository's *Actions* tab and download the `paper` artifact.
+## Paper and Reflection
 
-| Notebook | What it shows |
-|---|---|
-| [`demo.ipynb`](demo.ipynb) | A complete analysis in eight steps: data, model, estimation, model fit, purchase policy, stockpiling vs. heterogeneity (EM), and the week-by-week response to an upstream shock |
-
-The demo answers three questions: does buying the upstream good raise
-demand for the downstream good (spillover)? Does holding inventory lower it,
-and does that survive once households are allowed to differ? And how does
-one extra upstream purchase play out over the following weeks?
+- **Paper:** [`paper/paper.md`](paper/paper.md), a JOSS-style manuscript. A
+  PDF is built by GitHub Actions on every push that changes `paper/`: open the
+  latest **Draft PDF** run in the *Actions* tab and download the `paper`
+  artifact.
+- **Computational modeling reflection:**
+  [`paper/reflections.md`](paper/reflections.md), five paragraphs on the
+  analytical, physical, and data-driven parts of the model.
+- **Presentation slides:** [`paper/slides.pdf`](paper/slides.pdf), the final
+  class presentation; the live demo used [`demo.ipynb`](demo.ipynb).
 
 ## Models
 
@@ -103,8 +111,7 @@ buying (`gamma1 > 0`) and inventory lowers it (`lam < 0`). One extra
 upstream purchase raises demand for a few weeks; households that bought
 early then hold inventory and buy less, offsetting about 17% of the extra
 demand. `StorableComplementaryModel(..., n_types=2)` adds unobserved
-household types estimated by EM. [`demo.ipynb`](demo.ipynb) walks through the
-same steps with explanations.
+household types estimated by EM.
 
 To use your own data, map its columns:
 
@@ -145,10 +152,8 @@ dataset = PanelDataset(
 ## Tests
 
 `make test` runs the suite in [`dscdemand/tests/`](dscdemand/tests/); success
-ends with `43 passed`. It checks the environment, data validation, stocks and
-transitions, the Bellman fixed point, recovery of known parameters from
-simulated data, a zero response to a zero shock, and that EM never lowers the
-likelihood.
+ends with `43 passed`. The key tests check that the estimator recovers known
+parameters from simulated data and that EM never lowers the likelihood.
 
 ## Limitations
 
@@ -174,16 +179,15 @@ dscdemand/
   tests/
 data/                synthetic example panel
 demo.ipynb           getting-started notebook
-paper/               JOSS manuscript, proposal, reflections
+paper/               paper, reflection, slides, proposal, figures
 environment.yml      conda environment
 Makefile             project commands (make help)
 pyproject.toml       package metadata, ruff and pytest settings
 ```
 
-## Citation and License
+## License
 
-A JOSS-style manuscript is in [`paper/paper.md`](paper/paper.md). Released
-under the [MIT License](LICENSE).
+Released under the [MIT License](LICENSE).
 
 ## References
 
